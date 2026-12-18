@@ -1,4 +1,4 @@
-FROM node:22-alpine AS builder
+FROM node:24-alpine AS builder
 WORKDIR /app
 
 # Build frontend
@@ -13,7 +13,7 @@ RUN npm --prefix backend ci
 COPY backend ./backend
 RUN npm --prefix backend run build
 
-FROM node:22-alpine
+FROM node:24-alpine
 WORKDIR /app/backend
 ENV NODE_ENV=production
 ENV PORT=4000
